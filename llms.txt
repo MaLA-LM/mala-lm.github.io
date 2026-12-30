@@ -18,7 +18,7 @@ Key facts:
 
 ## Projects and papers
 
-- [FineOPUS](https://mala-lm.github.io/FineOPUS.html): a massively multilingual translation corpus and pipeline that refines the OPUS collection of parallel texts (launched November 2025)
+- [FineOPUS](https://mala-lm.github.io/FineOPUS/): a massively multilingual translation corpus and pipeline that refines the OPUS collection of parallel texts (launched November 2025)
 - [EMMA-500 Gen2](https://mala-lm.github.io/emma-500-gen2.html): Massively Multilingual Adaptation of Large Language Models Using Bilingual Translation Data; published as "Data-Centric Continual Pre-training for 500+ Languages: A New Bilingual Translation Corpus and Multilingual Models", Findings of ACL 2026
 - [EMMA-500](https://mala-lm.github.io/emma-500.html): Enhancing Massively Multilingual Adaptation of Large Language Models; published as "MaLA: A Corpus and Data Mix for Massive Language Adaptation of Large Language Models", COLM 2026
 - [MaLA-500](https://mala-lm.github.io/mala-500.html): Massive Language Adaptation of Large Language Models (arXiv 2401.13303, 2024)
@@ -30,7 +30,7 @@ Key facts:
 - Data construction: MaLA corpus, FineOPUS, PolyWrite benchmark
 - Continual pretraining: EMMA-500 Gen2, EMMA-500, MaLA-500, MixCPT
 - Instruction fine-tuning: Lucky 52 (How Many Languages Make Good Multilingual Instruction Tuning?, COLING 2025); Monolingual or Multilingual Instruction Tuning (Findings of EACL 2024)
-- Evaluation: GlotEval, PolyWrite, model-based quality assessment for multilingual parallel data
+- Evaluation: GlotEval, PolyWrite
 
 ## Optional
 

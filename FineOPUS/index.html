@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FineOPUS: A Massively Multilingual Translation Corpus and Pipeline | MaLA-LM</title>
+  <meta name="description" content="FineOPUS is a parallel corpus of 22.46 billion sentence pairs in 9,532 translation directions, filtered from OPUS with thresholds set for each direction. Data, code and results.">
+  <meta name="keywords" content="FineOPUS, OPUS, parallel corpus, machine translation, data curation, multilingual, low-resource languages, quality estimation">
+  <link rel="canonical" href="https://mala-lm.github.io/FineOPUS/">
+
+  <!-- Open Graph / social previews -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="MaLA-LM">
+  <meta property="og:title" content="FineOPUS: A Massively Multilingual Translation Corpus and Pipeline">
+  <meta property="og:description" content="FineOPUS is a parallel corpus of 22.46 billion sentence pairs in 9,532 translation directions, filtered from OPUS with thresholds set for each direction. Data, code and results.">
+  <meta property="og:url" content="https://mala-lm.github.io/FineOPUS/">
+  <meta property="og:image" content="https://mala-lm.github.io/static/images/logos/mala-lm.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="FineOPUS: A Massively Multilingual Translation Corpus and Pipeline">
+  <meta name="twitter:description" content="FineOPUS is a parallel corpus of 22.46 billion sentence pairs in 9,532 translation directions, filtered from OPUS with thresholds set for each direction. Data, code and results.">
+  <meta name="twitter:image" content="https://mala-lm.github.io/static/images/logos/mala-lm.png">
+
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"FineOPUS: A Massively Multilingual Translation Corpus and Pipeline","description":"FineOPUS is a parallel corpus of 22.46 billion sentence pairs in 9,532 translation directions, filtered from OPUS with thresholds set for each direction. Data, code and results.","url":"https://mala-lm.github.io/FineOPUS/","image":"https://mala-lm.github.io/static/images/logos/mala-lm.png","inLanguage":"en","datePublished":"2025-11-21","dateModified":"2026-12-27","publisher":{"@type":"Organization","name":"MaLA-LM","url":"https://mala-lm.github.io/"},"author":[{"@type":"Person","name":"Zihao Li"},{"@type":"Person","name":"Abdelaziz Ibrahim"},{"@type":"Person","name":"Zhibo Man"},{"@type":"Person","name":"Fei Yuan"},{"@type":"Person","name":"Victor Akinode"},{"@type":"Person","name":"Pinzhen Chen"},{"@type":"Person","name":"Yilei Tu"},{"@type":"Person","name":"David Adelani"},{"@type":"Person","name":"Jörg Tiedemann"},{"@type":"Person","name":"Shaoxiong Ji","url":"https://olaresearch.org/jis/"}],"sameAs":["https://github.com/MaLA-LM/FineOPUS","https://huggingface.co/collections/MaLA-LM/fineopus"]}
+  </script>
+
+  <link rel="icon" type="image/x-icon" href="../static/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="200x200" href="../static/images/logos/mala-lm.png">
+  <link rel="apple-touch-icon" href="../static/images/logos/mala-lm.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Sans&display=swap" rel="stylesheet">
+
+  <script src="../static/js/theme.js"></script>
+  <link rel="stylesheet" href="../static/css/bulma.min.css">
+  <link rel="stylesheet" href="../static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="../static/css/index.css">
+  <link rel="stylesheet" href="fineopus.css">
+
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="../static/js/fontawesome.all.min.js"></script>
+  <script defer src="../static/js/index.js"></script>
+  <script defer src="../static/js/site.js"></script>
+  <script defer src="languages.js"></script>
+  <script defer src="directions.js"></script>
+  <script defer src="fineopus.js"></script>
+</head>
+
+<body>
+
+  <nav class="site-nav" role="navigation" aria-label="Main navigation">
+    <a class="site-nav-brand" href="../index.html" aria-label="MaLA-LM home"><img src="../static/images/logos/mala-lm.png" alt="" class="site-nav-logo"></a>
+    <button class="site-nav-burger" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav-menu"><span></span><span></span><span></span></button>
+    <div class="site-nav-menu" id="site-nav-menu">
+      <a class="site-nav-item" href="../index.html#updates">Updates</a>
+      <a class="site-nav-item" href="../index.html#research">Research</a>
+      <a class="site-nav-item" href="../index.html#works">Projects</a>
+      <a class="site-nav-item" href="../publications.html">Publications</a>
+      <span class="site-nav-sep" aria-hidden="true"></span>
+      <a class="site-nav-icon" href="https://github.com/MaLA-LM" target="_blank" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i><span class="nav-label">GitHub</span></a>
+      <a class="site-nav-icon" href="https://huggingface.co/MaLA-LM" target="_blank" title="Hugging Face" aria-label="Hugging Face"><span aria-hidden="true">🤗</span><span class="nav-label">Hugging Face</span></a>
+      <a class="site-nav-icon" href="https://discord.com/invite/F5mEb7U6we" target="_blank" title="Discord" aria-label="Discord"><i class="fab fa-discord"></i><span class="nav-label">Discord</span></a>
+    </div>
+  </nav>
+
+  <main>
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title">FineOPUS</h1>
+        <p class="fo-tagline">A massively multilingual translation corpus, and the pipeline for refining parallel texts in many languages</p>
+        <div class="is-size-5 publication-authors">
+            <span class="author-block">Zihao Li<span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/helsinki.svg" alt="University of Helsinki" title="University of Helsinki"></span>,</span>
+            <span class="author-block">Abdelaziz Ibrahim<span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/jyvaskyla.svg" alt="University of Jyväskylä" title="University of Jyväskylä"></span>,</span>
+            <span class="author-block">Zhibo Man<span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/ellis-128.png" alt="ELLIS Institute Finland" title="ELLIS Institute Finland"><img class="fo-aff" src="../static/images/affiliations/turku.svg" alt="University of Turku" title="University of Turku"></span>,</span>
+            <span class="author-block">Fei Yuan<span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/alibaba.png" alt="Alibaba Token Foundry" title="Alibaba Token Foundry"></span>,</span>
+            <span class="author-block">Victor Akinode<span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/mila.svg" alt="Mila - Quebec AI Institute" title="Mila - Quebec AI Institute"><img class="fo-aff" src="../static/images/affiliations/mcgill.svg" alt="McGill University" title="McGill University"></span>,</span>
+            <span class="author-block">Pinzhen Chen<span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/qub.svg" alt="Queen's University Belfast" title="Queen's University Belfast"></span>,</span>
+            <span class="author-block">Yilei Tu<span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/ubc.svg" alt="University of British Columbia" title="University of British Columbia"></span>,</span>
+            <span class="author-block">David Adelani<span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/mila.svg" alt="Mila - Quebec AI Institute" title="Mila - Quebec AI Institute"><img class="fo-aff" src="../static/images/affiliations/mcgill.svg" alt="McGill University" title="McGill University"></span>,</span>
+            <span class="author-block">Jörg Tiedemann<span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/helsinki.svg" alt="University of Helsinki" title="University of Helsinki"></span>,</span>
+            <span class="author-block"><a href="https://olaresearch.org/jis/" target="_blank" rel="noopener">Shaoxiong Ji</a><span class="fo-affs"><img class="fo-aff" src="../static/images/affiliations/ellis-128.png" alt="ELLIS Institute Finland" title="ELLIS Institute Finland"><img class="fo-aff" src="../static/images/affiliations/turku.svg" alt="University of Turku" title="University of Turku"></span></span>
+        </div>
+        <div class="publication-authors">
+            <span class="author-block"><img class="fo-aff" src="../static/images/affiliations/helsinki.svg" alt="">University of Helsinki</span>
+            <span class="author-block"><img class="fo-aff" src="../static/images/affiliations/jyvaskyla.svg" alt="">University of Jyväskylä</span>
+            <span class="author-block"><img class="fo-aff" src="../static/images/affiliations/ellis-128.png" alt="">ELLIS Institute Finland</span>
+            <span class="author-block"><img class="fo-aff" src="../static/images/affiliations/turku.svg" alt="">University of Turku</span>
+            <span class="author-block"><img class="fo-aff" src="../static/images/affiliations/alibaba.png" alt="">Alibaba Token Foundry</span>
+            <span class="author-block"><img class="fo-aff" src="../static/images/affiliations/mila.svg" alt="">Mila - Quebec AI Institute</span>
+            <span class="author-block"><img class="fo-aff" src="../static/images/affiliations/mcgill.svg" alt="">McGill University</span>
+            <span class="author-block"><img class="fo-aff" src="../static/images/affiliations/qub.svg" alt="">Queen's University Belfast</span>
+            <span class="author-block"><img class="fo-aff" src="../static/images/affiliations/ubc.svg" alt="">University of British Columbia</span>
+        </div>
+        <div class="publication-links">
+          <span class="link-block"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage6" target="_blank" rel="noopener" class="external-link button"><span class="icon"><span aria-hidden="true">🤗</span></span><span>FineOPUS corpus</span></a></span>
+          <span class="link-block"><a href="https://huggingface.co/collections/MaLA-LM/fineopus" target="_blank" rel="noopener" class="external-link button"><span class="icon"><span aria-hidden="true">🤗</span></span><span>All stages</span></a></span>
+          <span class="link-block"><a href="https://github.com/MaLA-LM/FineOPUS" target="_blank" rel="noopener" class="external-link button"><span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
+          <span class="link-block"><a href="https://discord.com/invite/F5mEb7U6we" target="_blank" rel="noopener" class="external-link button"><span class="icon"><i class="fab fa-discord"></i></span><span>Discord</span></a></span>
+        </div>
+        <dl class="fo-stats">
+          <div><dt>sentence pairs</dt><dd>22.46B</dd></div>
+          <div><dt>translation directions</dt><dd>9,532</dd></div>
+          <div><dt>tokens (Qwen3.5)</dt><dd>0.98T</dd></div>
+          <div><dt>language and script tags</dt><dd>346</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fo-section" id="overview">
+    <div class="container is-max-desktop content">
+      <p class="fo-lead">OPUS gathers translations from many sources, so it covers language pairs that other corpora miss. It also contains duplicates, mislabeled languages and sentences that do not translate each other.</p>
+      <p>FineOPUS starts from the 83.94 billion sentence pairs in <a href="https://opus.nlpl.eu/">OPUS</a>. We check the language of every sentence, remove exact duplicates and apply six filters. The scoring models and thresholds are chosen for each translation direction, because a cutoff that suits one language pair can discard good translations in another. All 9,532 directions found after language re-identification are still represented in the final corpus.</p>
+    </div>
+  </section>
+
+  <section class="section fo-section" id="pipeline">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">From OPUS to FineOPUS</h2>
+      <p>Three preparation steps are followed by six filters. Bars show how many sentence pairs remain, and each count links to that version of the corpus.</p>
+      <ol class="fo-steps">
+        <li class="fo-step is-prep">
+          <span class="fo-step-no" aria-hidden="true"></span>
+          <div class="fo-step-text"><h3>OPUS, codes normalized</h3><p>80,740 language-pair labels mapped to ISO 639-3 language and ISO 15924 script codes.</p></div>
+          <div class="fo-step-vol"><span class="fo-bar" style="width:100.00%"></span></div>
+          <div class="fo-step-num"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Original" title="Open FineOPUS-Original on Hugging Face">83.94B</a><small>sentence pairs</small></div>
+        </li>
+        <li class="fo-step is-prep">
+          <span class="fo-step-no" aria-hidden="true"></span>
+          <div class="fo-step-text"><h3>Language re-identification</h3><p>A label changes only when GlotLID and ConLID both confidently predict the same new tag.</p></div>
+          <div class="fo-step-vol"><span class="fo-bar" style="width:98.40%"></span></div>
+          <div class="fo-step-num"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-ReLID" title="Open FineOPUS-ReLID on Hugging Face">82.60B</a><small>keeps 98.40%</small></div>
+        </li>
+        <li class="fo-step is-prep">
+          <span class="fo-step-no" aria-hidden="true"></span>
+          <div class="fo-step-text"><h3>Exact deduplication</h3><p>Identical source and target pairs are removed across all collections.</p></div>
+          <div class="fo-step-vol"><span class="fo-bar" style="width:56.05%"></span></div>
+          <div class="fo-step-num"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Deduplicated" title="Open FineOPUS-Deduplicated on Hugging Face">47.05B</a><small>keeps 56.96%</small></div>
+        </li>
+        <li class="fo-step">
+          <span class="fo-step-no" aria-hidden="true">1</span>
+          <div class="fo-step-text"><h3><span class='fo-sr'>Stage 1: </span>Deterministic filtering</h3><p>Length, overlap, numeral, punctuation and repetition checks, with bounds set per language pair.</p></div>
+          <div class="fo-step-vol"><span class="fo-bar" style="width:55.91%"></span></div>
+          <div class="fo-step-num"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage1" title="Open FineOPUS-Filtered-Stage1 on Hugging Face">46.93B</a><small>keeps 99.75%</small></div>
+        </li>
+        <li class="fo-step">
+          <span class="fo-step-no" aria-hidden="true">2</span>
+          <div class="fo-step-text"><h3><span class='fo-sr'>Stage 2: </span>Anomaly detection</h3><p>An Isolation Forest finds unusual combinations of the same features.</p></div>
+          <div class="fo-step-vol"><span class="fo-bar" style="width:55.35%"></span></div>
+          <div class="fo-step-num"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage2" title="Open FineOPUS-Filtered-Stage2 on Hugging Face">46.46B</a><small>keeps 99.00%</small></div>
+        </li>
+        <li class="fo-step">
+          <span class="fo-step-no" aria-hidden="true">3</span>
+          <div class="fo-step-text"><h3><span class='fo-sr'>Stage 3: </span>Neural parallelism</h3><p>Embedding similarity, using the best of four sentence encoders for each direction.</p></div>
+          <div class="fo-step-vol"><span class="fo-bar" style="width:48.77%"></span></div>
+          <div class="fo-step-num"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage3" title="Open FineOPUS-Filtered-Stage3 on Hugging Face">40.94B</a><small>keeps 88.12%</small></div>
+        </li>
+        <li class="fo-step">
+          <span class="fo-step-no" aria-hidden="true">4</span>
+          <div class="fo-step-text"><h3><span class='fo-sr'>Stage 4: </span>Quality estimation</h3><p>Reference-free translation scores, with one of seven evaluators assigned to each direction.</p></div>
+          <div class="fo-step-vol"><span class="fo-bar" style="width:43.51%"></span></div>
+          <div class="fo-step-num"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage4" title="Open FineOPUS-Filtered-Stage4 on Hugging Face">36.52B</a><small>keeps 89.20%</small></div>
+        </li>
+        <li class="fo-step">
+          <span class="fo-step-no" aria-hidden="true">5</span>
+          <div class="fo-step-text"><h3><span class='fo-sr'>Stage 5: </span>LLM judgment</h3><p>DeepSeek-V4-Flash scores 2,231 low-resource directions. The other 7,301 pass through.</p></div>
+          <div class="fo-step-vol"><span class="fo-bar" style="width:43.32%"></span></div>
+          <div class="fo-step-num"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage5" title="Open FineOPUS-Filtered-Stage5 on Hugging Face">36.36B</a><small>keeps 99.56%</small></div>
+        </li>
+        <li class="fo-step is-final">
+          <span class="fo-step-no" aria-hidden="true">6</span>
+          <div class="fo-step-text"><h3><span class='fo-sr'>Stage 6: </span>Joint filtering</h3><p>All scores are combined to rank pairs within a direction. Smaller directions keep a larger share.</p></div>
+          <div class="fo-step-vol"><span class="fo-bar" style="width:26.76%"></span></div>
+          <div class="fo-step-num"><a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage6" title="Open FineOPUS-Filtered-Stage6 on Hugging Face">22.46B</a><small>keeps 61.76%</small></div>
+        </li>
+      </ol>
+      <p>Exact deduplication removes the most data, 35.55 billion pairs. The code for each step is in the <a href="https://github.com/MaLA-LM/FineOPUS">FineOPUS repository</a>.</p>
+    </div>
+  </section>
+
+  <section class="section fo-section" id="coverage">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">More language pairs, most of them without English</h2>
+      <p>FineOPUS connects 8,471 language pairs, and 8,133 of them do not involve English. NLLB has 2,400 such pairs and MaLA-Bi has 2,738.</p>
+      <div class="table-container fo-table"><table class="table"><caption>Tokens are counted on both sides with the Qwen3.5 tokenizer. Coverage is the share of possible pairs among the 182 tags that all three corpora have.</caption><thead><tr><th scope="col">Corpus</th><th scope="col" class=num>Pairs (B)</th><th scope="col" class=num>Tokens (T)</th><th scope="col" class=num>Tags</th><th scope="col" class=num>Directions</th><th scope="col" class=num>Language pairs</th><th scope="col" class=num>Coverage</th></tr></thead><tbody>
+<tr><th scope="row">NLLB</th><td class="num">12.95</td><td class="num">0.616</td><td class="num">189</td><td class="num">2,582</td><td class="num">2,582</td><td class="num">15.2%</td></tr>
+<tr><th scope="row">MaLA-Bi</th><td class="num">16.55</td><td class="num">0.767</td><td class="num"><strong>491</strong></td><td class="num">3,225</td><td class="num">3,178</td><td class="num">13.1%</td></tr>
+<tr class="is-ours"><th scope="row">FineOPUS</th><td class="num"><strong>22.46</strong></td><td class="num"><strong>0.984</strong></td><td class="num">346</td><td class="num"><strong>9,532</strong></td><td class="num"><strong>8,471</strong></td><td class="num"><strong>29.5%</strong></td></tr>
+</tbody></table></div>
+
+      <figure class="fo-figure" id="fig-threshold">
+        <div class="fo-figure-head">
+          <h3>Language pairs with at least this many sentence pairs</h3>
+          <div class="fo-toggle" role="group" aria-label="Which language tags to count">
+            <button type="button" data-set="full" aria-pressed="true">All tags</button>
+            <button type="button" data-set="shared" aria-pressed="false">182 shared tags</button>
+          </div>
+        </div>
+        <div class="fo-legend"><span class="k1">FineOPUS</span><span class="k2">MaLA-Bi</span><span class="k3">NLLB</span></div>
+        <div class="fo-plot"></div>
+        <details><summary>Show the numbers</summary><div class="fo-plot-table"></div></details>
+      </figure>
+
+      <figure class="fo-figure" id="fig-class">
+        <div class="fo-figure-head"><h3>Share of possible language pairs covered, by resource class</h3></div>
+        <div class="fo-legend"><span class="k1">FineOPUS</span><span class="k2">MaLA-Bi</span><span class="k3">NLLB</span></div>
+        <div class="fo-classes"></div>
+        <figcaption>Pairs among the 182 shared tags, grouped by the less-resourced language of the two (0 is lowest, 5 is highest).</figcaption>
+      </figure>
+      <p>The gain is largest for class 2, where FineOPUS covers 67.3% of possible pairs. Class 0 is a gap: FineOPUS covers 51 of 2,275 pairs there, fewer than NLLB (277) or MaLA-Bi (211).</p>
+    </div>
+  </section>
+
+  <section class="section fo-section" id="lookup">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">Look up a language</h2>
+      <p>See which directions FineOPUS has for a language, and how many sentence pairs each contains.</p>
+      <div class="fo-lookup">
+        <label for="fo-lang">Language name or code</label>
+        <input id="fo-lang" type="search" autocomplete="off" spellcheck="false" list="fo-langs" placeholder="Hausa, or hau_Latn">
+        <datalist id="fo-langs"></datalist>
+        <p class="fo-lookup-status" aria-live="polite"></p>
+        <div class="fo-lookup-results"></div>
+        <noscript><p>The lookup needs JavaScript. The same counts are in <a href="https://huggingface.co/datasets/MaLA-LM/FineOPUS-Filtered-Stage6/blob/main/filter_stats.csv">filter_stats.csv</a>.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fo-section" id="results">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">Does the filtering help translation?</h2>
+      <p>We trained models on successive versions of FineOPUS, and on NLLB and MaLA-Bi, in four settings. Bold marks the best score in each column.</p>
+
+      <h3 class="title is-4">Translation models trained from scratch</h3>
+      <p>With one million training pairs per direction, the final joint filter improves BLEU, chrF++ and COMET over Stage 4 for all 11 target languages on all three test sets. Stage 6 beats NLLB and MaLA-Bi in 10 of 11 directions. German is the exception.</p>
+      <div class="table-container fo-table"><table class="table"><caption>Mean over 11 target languages and three test sets.</caption><thead><tr><th scope="col">Training corpus</th><th scope="col" class=num>BLEU</th><th scope="col" class=num>chrF++</th><th scope="col" class=num>COMET</th></tr></thead><tbody>
+<tr><th scope="row">FineOPUS Stage 1</th><td class="num">28.97</td><td class="num">50.27</td><td class="num">.7969</td></tr>
+<tr><th scope="row">FineOPUS Stage 2</th><td class="num">28.90</td><td class="num">50.21</td><td class="num">.7956</td></tr>
+<tr><th scope="row">FineOPUS Stage 3</th><td class="num">29.50</td><td class="num">50.71</td><td class="num">.8020</td></tr>
+<tr><th scope="row">FineOPUS Stage 4</th><td class="num">29.78</td><td class="num">50.98</td><td class="num">.8062</td></tr>
+<tr class="is-ours"><th scope="row">FineOPUS Stage 6</th><td class="num"><strong>30.66</strong></td><td class="num"><strong>51.75</strong></td><td class="num"><strong>.8144</strong></td></tr>
+<tr><th scope="row">NLLB</th><td class="num">30.07</td><td class="num">51.26</td><td class="num">.8112</td></tr>
+<tr><th scope="row">MaLA-Bi</th><td class="num">29.30</td><td class="num">50.56</td><td class="num">.8030</td></tr>
+</tbody></table></div>
+
+      <h3 class="title is-4">Fine-tuning Qwen3-8B</h3>
+      <p>Stage 6 gives the best scores for translation out of English, and its gains are concentrated in lower-resource languages. For translation into English, it scores slightly below the other corpora.</p>
+      <div class="table-container fo-table"><table class="table"><caption>Mean over 142 language codes, three-shot. Stages 1 to 3 lead no column and are left out.</caption><thead><tr><th scope="col">Fine-tuning corpus</th><th scope="col" class=num>En→X spBLEU</th><th scope="col" class=num>En→X chrF++</th><th scope="col" class=num>X→En spBLEU</th><th scope="col" class=num>X→En chrF++</th></tr></thead><tbody>
+<tr><th scope="row">FineOPUS Stage 4</th><td class="num">16.58</td><td class="num">34.81</td><td class="num"><strong>30.99</strong></td><td class="num">50.34</td></tr>
+<tr><th scope="row">FineOPUS Stage 5</th><td class="num">16.52</td><td class="num">34.65</td><td class="num">30.93</td><td class="num">50.28</td></tr>
+<tr class="is-ours"><th scope="row">FineOPUS Stage 6</th><td class="num"><strong>17.18</strong></td><td class="num"><strong>36.15</strong></td><td class="num">30.17</td><td class="num">50.03</td></tr>
+<tr><th scope="row">NLLB</th><td class="num">17.08</td><td class="num">35.45</td><td class="num">30.93</td><td class="num">50.33</td></tr>
+<tr><th scope="row">MaLA-Bi</th><td class="num">16.95</td><td class="num">35.67</td><td class="num">30.98</td><td class="num"><strong>50.45</strong></td></tr>
+</tbody></table></div>
+
+      <h3 class="title is-4">Fine-tuning for 20 African languages</h3>
+      <p>Here every corpus supplies the same 20 languages and 50,000 pairs for each. FineOPUS leads in both directions for both starting models. Out of English, it is the only corpus that improves on AfriqueQwen-4B, which was already adapted to African languages.</p>
+      <div class="table-container fo-table"><table class="table"><caption>Mean chrF++ on FLORES-200 devtest.</caption><thead><tr><th scope="col">Fine-tuning corpus</th><th scope="col" class=num>Qwen3-4B En→X</th><th scope="col" class=num>Qwen3-4B X→En</th><th scope="col" class=num>AfriqueQwen-4B En→X</th><th scope="col" class=num>AfriqueQwen-4B X→En</th></tr></thead><tbody>
+<tr><th scope="row">No fine-tuning</th><td class="num">6.85</td><td class="num">21.14</td><td class="num">27.88</td><td class="num">33.71</td></tr>
+<tr><th scope="row">NLLB</th><td class="num">19.38</td><td class="num">32.84</td><td class="num">26.02</td><td class="num">36.98</td></tr>
+<tr><th scope="row">MaLA-Bi</th><td class="num">20.00</td><td class="num">33.55</td><td class="num">26.78</td><td class="num">38.35</td></tr>
+<tr class="is-ours"><th scope="row">FineOPUS Stage 6</th><td class="num"><strong>23.29</strong></td><td class="num"><strong>34.75</strong></td><td class="num"><strong>29.24</strong></td><td class="num"><strong>39.83</strong></td></tr>
+</tbody></table></div>
+
+      <h3 class="title is-4">Language models pretrained from scratch</h3>
+      <p>At a fixed token budget, Stage 6 improves on Stage 1 for 10 of 11 language pairs, and on NLLB for 86 of 97 pairs in multilingual pretraining. MaLA-Bi has the highest averages in this setting.</p>
+      <div class="table-container fo-table"><table class="table"><caption>Mean over both directions, three-shot. 11 language pairs (bilingual) and 97 (multilingual).</caption><thead><tr><th scope="col">Parallel corpus</th><th scope="col" class=num>Bilingual spBLEU</th><th scope="col" class=num>Bilingual chrF++</th><th scope="col" class=num>Multilingual spBLEU</th><th scope="col" class=num>Multilingual chrF++</th></tr></thead><tbody>
+<tr><th scope="row">FineOPUS Stage 1</th><td class="num">33.36</td><td class="num">50.93</td><td class="num">–</td><td class="num">–</td></tr>
+<tr class="is-ours"><th scope="row">FineOPUS Stage 6</th><td class="num">37.09</td><td class="num">55.15</td><td class="num">21.89</td><td class="num">41.25</td></tr>
+<tr><th scope="row">NLLB</th><td class="num">36.00</td><td class="num">53.63</td><td class="num">19.95</td><td class="num">39.02</td></tr>
+<tr><th scope="row">MaLA-Bi</th><td class="num"><strong>38.49</strong></td><td class="num"><strong>55.96</strong></td><td class="num"><strong>22.81</strong></td><td class="num"><strong>42.16</strong></td></tr>
+</tbody></table></div>
+    </div>
+  </section>
+
+  <section class="section fo-section" id="use">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">Use the corpus</h2>
+      <p>Each direction has its own folder, named with source and target tags such as <code>eng_Latn-fin_Latn</code>. This streams one direction without downloading the full corpus:</p>
+      <pre><code>from datasets import load_dataset
+
+ds = load_dataset(
+    "MaLA-LM/FineOPUS-Filtered-Stage6",
+    data_files="eng_Latn-fin_Latn/*.parquet",
+    split="train",
+    streaming=True,
+)
+
+for row in ds.take(3):
+    print(row["source_text"], "|", row["target_text"])</code></pre>
+      <p>Rows also keep the source collection, the original language labels, the language predictions and the filter scores, so you can apply stricter thresholds of your own.</p>
+      <p class="fo-note" id="fo-hosted"><strong>Upload status, 27 December 2026.</strong> Files for 8,773 of the 9,532 Stage 6 directions are on Hugging Face. The lookup above shows which ones are missing.</p>
+      <p>For smaller experiments, there are <a href="https://huggingface.co/collections/MaLA-LM/fineopus-sample-5k-6a27f2a1b9babb84b7ba52cc">samples of up to 5,000 pairs per language pair</a> and the <a href="https://huggingface.co/collections/MaLA-LM/ft-fineopus-sample5k-6b2291516734a3bfe18f48b8">Qwen3-8B models fine-tuned on them</a>.</p>
+
+      <h3 class="title is-4">Before you use it</h3>
+      <ul>
+        <li><strong>Some noise remains.</strong> We found repeated-character targets in English–Hausa, and Hausa and Xhosa have known quality issues. We have not yet measured error rates with a human audit.</li>
+        <li><strong>Evaluation is limited to translation with English.</strong> Most FineOPUS pairs link two other languages, and we have not tested those directly.</li>
+        <li><strong>Terms vary by source.</strong> Check the conditions of the underlying OPUS collections before redistributing text or training for a particular use.</li>
+        <li><strong>The filters do not screen content.</strong> The text may contain personal information, harmful material or bias.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section fo-section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title is-3">Citation</h2>
+      <p>The technical report is in preparation. Until it is out, please cite this page.</p>
+      <pre><code>@misc{fineopus2026,
+  title  = {{FineOPUS}: A Massively Multilingual Translation Corpus and Pipeline
+            for Refining Parallel Texts in Many Languages},
+  author = {Zihao Li and Abdelaziz Ibrahim and Zhibo Man and Fei Yuan and
+            Victor Akinode and Pinzhen Chen and Yilei Tu and David Adelani and
+            Jörg Tiedemann and Shaoxiong Ji},
+  year   = {2026},
+  url    = {https://mala-lm.github.io/FineOPUS/}
+}</code></pre>
+      <h3 class="title is-4">Acknowledgments</h3>
+      <p>We thank CSC – IT Center for Science, Finland, and the LUMI supercomputer, owned by the EuroHPC Joint Undertaking, for computational resources. Azure compute credits came from Microsoft's AI for Good Lab under the LINGUA program. The work has received funding from the Digital Europe Programme under grant agreement No 101195233 (OpenEuroLLM). Shaoxiong Ji acknowledges the support of Foundation PS through the PS Fellowship.</p>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a href="../index.html" class="site-footer-brand">
+        <img src="../static/images/logos/mala-lm.png" alt="MaLA-LM logo">
+        <span><strong>MaLA-LM</strong><span>Massive Language Adaptation of Large Language Models</span></span>
+      </a>
+      <div class="site-footer-links">
+        <a href="../publications.html">Publications</a>
+        <a href="https://github.com/MaLA-LM" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        <a href="https://huggingface.co/MaLA-LM" target="_blank">🤗 Hugging Face</a>
+        <a href="https://discord.com/invite/F5mEb7U6we" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+      </div>
+    </div>
+    <div class="site-footer-base">&copy; 2026 MaLA-LM</div>
+  </footer>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HHYRBMV6MN"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-HHYRBMV6MN');
+    </script>
+
+</body>
+
+</html>

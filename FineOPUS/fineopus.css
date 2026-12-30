@@ -1,0 +1,106 @@
+/* FineOPUS project page. Builds on static/css/index.css. */
+:root { --fo-1: #008573; --fo-2: #c57820; --fo-3: #476eac; --fo-prep: #a39b8f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --fo-1: #14a896; --fo-2: #c98435; --fo-3: #6a8fd0; --fo-prep: #766f65; }
+}
+:root[data-theme="dark"] { --fo-1: #14a896; --fo-2: #c98435; --fo-3: #6a8fd0; --fo-prep: #766f65; }
+
+.fo-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.section.fo-section { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+.fo-section .content > p, .fo-section .content > ul, .fo-section.section .container > p { max-width: 72ch; }
+.fo-section h3.title.is-4 { margin-top: 2.75rem; margin-bottom: 0.75rem; }
+.fo-tagline { max-width: 36ch; margin: 0 auto 2rem; font-family: var(--font-serif); font-size: clamp(1.2rem, 2.6vw, 1.55rem); line-height: 1.4; color: var(--text-secondary); text-wrap: balance; }
+.content p.fo-lead { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.6vw, 1.55rem); line-height: 1.5; color: var(--text-primary); }
+.publication-authors + .publication-authors .author-block { margin: 0 0.35em; }
+
+/* Affiliation logos. Several are black or navy, so the dark theme puts them on a light tile. */
+.fo-affs { display: inline-flex; gap: 0.2rem; margin-left: 0.3rem; vertical-align: -0.15em; }
+.fo-aff { box-sizing: border-box; height: 18px; width: auto; max-width: none; border-radius: 3px; }
+.publication-authors > .author-block > .fo-aff { height: 22px; margin-right: 0.4rem; vertical-align: -0.35em; }
+.publication-authors .author-block { white-space: nowrap; }
+.publication-authors + .publication-authors { line-height: 2.1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fo-aff { padding: 2px; background: var(--figure-bg); } }
+:root[data-theme="dark"] .fo-aff { padding: 2px; background: var(--figure-bg); }
+
+.fo-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border-color); }
+.fo-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.fo-stats dd { margin: 0; font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary); }
+.fo-stats dt { font-size: 0.88rem; color: var(--text-secondary); }
+
+/* Pipeline */
+.content ol.fo-steps { list-style: none; margin: 2rem 0; }
+.content li.fo-step { display: grid; grid-template-columns: 2rem minmax(0, 1.15fr) minmax(0, 1fr) 6.5rem; gap: 0 1.1rem; align-items: center; margin: 0; padding: 0.85rem 0; border-top: 1px solid var(--border-color); }
+.fo-step:last-child { border-bottom: 1px solid var(--border-color); }
+.fo-step-no { width: 1.9rem; height: 1.9rem; border-radius: 50%; display: grid; place-items: center; background: var(--fo-1); color: var(--on-accent); font-size: 0.85rem; font-weight: 600; }
+.is-prep .fo-step-no { box-sizing: border-box; width: 12px; height: 12px; min-height: 12px; justify-self: center; background: none; border: 2px solid var(--fo-prep); }
+.content .fo-step h3 { margin: 0; font-family: var(--font-sans); font-size: 0.98rem; font-weight: 600; line-height: 1.4; }
+.content .fo-step p { margin: 0.1rem 0 0; font-size: 0.88rem; line-height: 1.5; }
+.fo-bar { display: block; height: 20px; border-radius: 0 4px 4px 0; background: var(--fo-1); }
+.is-prep .fo-bar { background: var(--fo-prep); }
+.fo-step-num { text-align: right; font-variant-numeric: tabular-nums; }
+.fo-step-num a { font-weight: 600; }
+.fo-step-num small { display: block; font-size: 0.78rem; line-height: 1.4; }
+
+/* Tables */
+.fo-table { margin: 1.5rem 0 2rem; }
+.content .fo-table table { margin: 0; }
+.fo-table caption { caption-side: bottom; padding: 0.7rem 1rem; text-align: left; font-size: 0.82rem; color: var(--text-secondary); border-top: 1px solid var(--border-color); }
+.content .fo-table thead th { text-transform: none; letter-spacing: 0; font-size: 0.8rem; }
+.content .fo-table tbody th { font-weight: 400; white-space: nowrap; }
+.content .fo-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.content .fo-table tr.is-ours, .content .fo-table tr.is-ours:nth-child(even) { background: color-mix(in srgb, var(--fo-1) 10%, transparent); }
+.content .fo-table tr.is-ours th { font-weight: 600; }
+
+/* Figures */
+.content figure.fo-figure { margin: 2.5rem 0; padding: 1.5rem; text-align: left; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 8px; }
+.fo-figure-head { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; align-items: center; }
+.content .fo-figure-head h3 { margin: 0; font-family: var(--font-sans); font-size: 1rem; font-weight: 600; }
+.content .fo-figure figcaption { text-align: left; font-style: normal; font-size: 0.85rem; }
+.fo-toggle { display: inline-flex; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; }
+.fo-toggle button { border: 0; padding: 0.45rem 0.85rem; background: none; color: var(--text-secondary); font: 500 0.82rem var(--font-sans); cursor: pointer; }
+.fo-toggle button[aria-pressed="true"] { background: var(--text-primary); color: var(--bg-color); }
+.fo-toggle button:focus-visible { outline-offset: -3px; }
+.fo-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; margin: 0.9rem 0; font-size: 0.85rem; }
+.fo-legend span::before { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.45rem; border-radius: 2px; background: var(--c); }
+.k1 { --c: var(--fo-1); } .k2 { --c: var(--fo-2); } .k3 { --c: var(--fo-3); }
+.fo-plot { position: relative; }
+.fo-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.fo-plot svg:focus-visible { outline: 2px solid var(--accent-earth); outline-offset: 4px; }
+.fo-plot text { font: 12px var(--font-sans); fill: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.fo-plot .grid { stroke: var(--border-color); }
+.fo-plot .cross { stroke: var(--text-secondary); }
+.fo-plot .line { fill: none; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.fo-plot .dot { fill: var(--c); stroke: var(--surface-color); stroke-width: 2; }
+.fo-tip { position: absolute; top: 0; z-index: 2; pointer-events: none; padding: 0.55rem 0.75rem; min-width: 10.5rem; background: var(--surface-color); border: 1px solid var(--border-color); border-radius: 6px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); font-size: 0.8rem; line-height: 1.55; color: var(--text-primary); }
+.fo-tip[hidden] { display: none; }
+.fo-tip div { display: flex; justify-content: space-between; gap: 1rem; font-variant-numeric: tabular-nums; }
+.fo-tip div span::before { content: ''; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border-radius: 2px; background: var(--c); }
+.fo-figure details { margin-top: 1rem; font-size: 0.88rem; }
+.fo-figure summary { cursor: pointer; color: var(--accent-earth-dark); }
+.fo-class { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; align-items: center; padding: 0.55rem 0; }
+.fo-class + .fo-class { border-top: 1px solid var(--border-color); }
+.fo-class > span { font-size: 0.88rem; color: var(--text-primary); }
+.fo-class-bar { display: flex; align-items: center; gap: 0.5rem; height: 14px; margin: 2px 0; padding-right: 3.5rem; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.fo-class-bar i { flex: none; height: 12px; min-width: 2px; border-radius: 0 4px 4px 0; background: var(--c); }
+
+/* Lookup */
+.fo-lookup label { display: block; margin-bottom: 0.4rem; font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+.fo-lookup input { width: 100%; max-width: 26rem; padding: 0.75rem 1rem; font: 1rem var(--font-sans); color: var(--text-primary); background: var(--surface-color); border: 1px solid var(--accent-earth); border-radius: 6px; }
+.fo-lookup input:focus-visible { outline: 2px solid var(--accent-earth); outline-offset: 2px; }
+.fo-lookup input::placeholder { color: var(--text-secondary); opacity: 1; }
+.content .fo-lookup-status { margin: 1rem 0; min-height: 1.75em; }
+.fo-choice { margin: 0 0.4rem 0.4rem 0; padding: 0.35rem 0.75rem; border: 1px solid var(--border-color); border-radius: 6px; background: var(--surface-color); color: var(--text-primary); font: 0.88rem var(--font-sans); cursor: pointer; }
+.fo-choice:hover { border-color: var(--accent-earth); }
+.fo-lookup-scroll { max-height: 27rem; overflow: auto; }
+.fo-lookup-scroll thead th { position: sticky; top: 0; z-index: 1; }
+.fo-lookup-scroll small { color: var(--text-secondary); }
+.fo-note { padding: 0.9rem 1.1rem; background: var(--surface-muted); border: 1px solid var(--border-color); border-radius: 6px; }
+
+@media (max-width: 768px) {
+  .fo-stats { grid-template-columns: repeat(2, 1fr); }
+  .content li.fo-step { grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.5rem 0.9rem; align-items: start; }
+  .fo-step-text { grid-column: 2; } .fo-step-num { grid-column: 3; grid-row: 1; }
+  .fo-step-vol { grid-column: 2 / 4; grid-row: 2; }
+  .fo-bar { height: 12px; }
+  .content figure.fo-figure { padding: 1.1rem; }
+}
